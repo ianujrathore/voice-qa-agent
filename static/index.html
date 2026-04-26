@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voice Q&A Agent</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎙️</text></svg>">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-content">
+      <a href="/" class="logo">
+        <div class="logo-icon">V</div>
+        <span class="logo-text">Voice Q&A</span>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#ask">Ask</a></li>
+          <li><a href="#documents">Documents</a></li>
+          <li><a href="/api" target="_blank">API</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>Ask Your Documents<br>With Your Voice</h1>
+      <p class="hero-subtitle">
+        Upload PDF documents and get instant answers using natural voice conversation. 
+        Powered by advanced AI for accurate, contextual responses.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container">
+    <div class="main-grid">
+      <!-- Left Column: Q&A Interface -->
+      <section id="ask">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon">💬</div>
+            <h2 class="card-title">Ask a Question</h2>
+          </div>
+
+          <!-- Tabs -->
+          <div class="tabs">
+            <button id="voiceTab" class="tab active">Voice</button>
+            <button id="textTab" class="tab">Text</button>
+          </div>
+
+          <!-- Voice Tab Content -->
+          <div id="voiceContent" class="tab-content active">
+            <div class="voice-section">
+              <button id="voiceButton" class="voice-button" aria-label="Start recording">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
+                  <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
+                </svg>
+              </button>
+              <p id="voiceStatus" class="voice-status">Click to start recording</p>
+            </div>
+          </div>
+
+          <!-- Text Tab Content -->
+          <div id="textContent" class="tab-content">
+            <div class="text-input-group">
+              <input 
+                type="text" 
+                id="textInput" 
+                class="text-input" 
+                placeholder="Type your question here..."
+              >
+              <button id="textSubmit" class="btn btn-primary">
+                Ask
+              </button>
+            </div>
+          </div>
+
+          <!-- Response Area -->
+          <div id="responseArea" class="response-area">
+            <!-- Transcription -->
+            <div id="transcriptionArea" class="transcription hidden">
+              <div class="transcription-label">You asked:</div>
+              <p id="transcriptionText"></p>
+            </div>
+
+            <!-- Answer -->
+            <div class="response-header">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
+              </svg>
+              <span>Answer</span>
+            </div>
+            <div id="responseContent" class="response-content empty">
+              Upload a PDF and ask questions about its content. Use voice or text input.
+            </div>
+
+            <!-- Sources -->
+            <div id="sourcesArea" class="sources-list hidden">
+              <div class="sources-title">Sources</div>
+              <div id="sourcesList"></div>
+            </div>
+
+            <!-- Audio Player -->
+            <div id="audioPlayerArea" class="audio-player hidden">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="var(--terracotta-brand)">
+                <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
+              </svg>
+              <audio id="audioPlayer" controls></audio>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Document Upload -->
+      <section id="documents">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon">📄</div>
+            <h2 class="card-title">Your Documents</h2>
+          </div>
+
+          <!-- Upload Zone -->
+          <div id="uploadZone" class="upload-zone">
+            <div class="upload-zone-icon">📤</div>
+            <p class="upload-zone-text">Drop a PDF here or click to upload</p>
+            <p class="upload-zone-hint">Maximum 10MB per file</p>
+          </div>
+          <input type="file" id="fileInput" class="file-input" accept=".pdf">
+
+          <!-- Upload Status -->
+          <div id="uploadStatus" class="alert hidden"></div>
+
+          <!-- Document List -->
+          <div id="docList" class="doc-list">
+            <!-- Documents will be added here dynamically -->
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Stats Section (Dark) -->
+  <section class="dark-section">
+    <div class="container text-center">
+      <h2>Knowledge Base Stats</h2>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div id="totalDocs" class="stat-value">0</div>
+          <div class="stat-label">Documents</div>
+        </div>
+        <div class="stat-item">
+          <div id="totalChunks" class="stat-value">0</div>
+          <div class="stat-label">Indexed Chunks</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">∞</div>
+          <div class="stat-label">Questions Possible</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="container" style="padding: 64px 0;">
+    <h2 class="text-center mb-lg">How It Works</h2>
+    <div class="main-grid">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">1️⃣</div>
+          <h3 class="card-title">Upload Documents</h3>
+        </div>
+        <p>Upload your PDF documents. They'll be processed, chunked, and indexed for semantic search.</p>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">2️⃣</div>
+          <h3 class="card-title">Ask Questions</h3>
+        </div>
+        <p>Use your voice or type questions. The AI searches your documents and generates accurate answers.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>Voice Q&A Agent &bull; Powered by Whisper, Gemini, Qdrant & gTTS</p>
+      <p style="margin-top: 8px;">
+        <a href="/docs">API Docs</a> &bull; 
+        <a href="https://github.com" target="_blank">GitHub</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+# ===========================================
+# Voice Q&A Agent - Python Dependencies
+# ===========================================
+
+# Core Framework
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+python-multipart>=0.0.6
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+
+# Speech Processing
+openai-whisper>=20231117
+gtts>=2.5.0
+soundfile>=0.12.1
+numpy>=1.24.0
+
+# Google Gemini (LLM + Embeddings)
+google-genai>=1.0.0
+
+# Vector Database
+qdrant-client>=1.7.0
+
+# PDF Processing
+pypdf2>=3.0.0
+pdfplumber>=0.10.0
+
+# Supabase Storage
+supabase>=2.0.0
+
+# LangChain (Text Splitting)
+langchain>=0.1.0
+langchain-text-splitters>=0.0.1
+
+# Utilities
+python-dotenv>=1.0.0
+httpx>=0.26.0
+aiofiles>=23.2.1
+tenacity>=8.2.0
+
+# Audio Processing
+librosa>=0.10.0
+ffmpeg-python>=0.2.0
+
+# Testing
+pytest>=7.4.0
+pytest-asyncio>=0.23.0
+httpx>=0.26.0
+
+# Development
+black>=24.0.0
+isort>=5.13.0
